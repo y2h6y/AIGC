@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 工具链 / 模型缓存 / 浏览器配置（体积大，且含本地登录态）
+.tools/
+
+# 系统与编辑器
+.DS_Store
+.claude/
+
+# 个人原始录音（隐私，不公开）
+resource/
+
+# 第三方参考视频（版权归原作者，不公开）
+kb/raw/
+
+# 声音克隆的临时测试片段
+out/voice-clone-test.wav

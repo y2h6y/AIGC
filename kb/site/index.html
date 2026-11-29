@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频灵感库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◐</span><b>视频灵感库</b><small id="built"></small></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="搜索：标题 / 好在哪 / 口播 / 画面文字…　支持多个词（空格分隔）和 #标签" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="entries" class="on">笔记 <i id="n-entries"></i></button>
+    <button data-view="insights">套路库 <i id="n-insights"></i></button>
+    <button data-view="videos">视频 <i id="n-videos"></i></button>
+  </nav>
+  <div class="actions">
+    <button id="btn-export" title="导出你修改过的笔记">导出</button>
+    <label class="btn" title="导入之前导出的修改">导入<input id="file-import" type="file" accept="application/json" hidden></label>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="filters"></aside>
+  <main id="main"></main>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="close" id="m-close" aria-label="关闭">×</button>
+    <button class="nav prev" id="m-prev" aria-label="上一条">‹</button>
+    <button class="nav next" id="m-next" aria-label="下一条">›</button>
+    <div class="sheet-body" id="m-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
