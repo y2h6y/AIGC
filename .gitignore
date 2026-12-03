@@ -6,7 +6,8 @@ node_modules/
 
 # 系统与编辑器
 .DS_Store
-.claude/
+.claude/*
+!.claude/skills/
 
 # 个人原始录音（隐私，不公开）
 resource/

@@ -203,16 +203,29 @@ function renderInsights() {
   $('#n-insights').textContent = D.insights.length;
 }
 function renderVideos() {
+  // 按「视频类型」分组展示；每组附上对应 skill 和我们自己的同类作品
+  const types = [...new Set(D.videos.map(v => v.category?.type || '未分类'))];
+  const dims = (D.categoryDims || []).filter(x => x.key !== 'type');
   let h = `<div class="stack">`;
-  for (const v of D.videos) {
-    const es = ENTRIES.filter(e => e.video === v.id);
-    const cover = es.find(e => e.id.endsWith('-19')) || es[0];
-    h += `<section class="vcard"><div><img src="${cover.shotFiles[0].file}" alt=""></div><div>
-      <h3>${esc(v.title)}</h3><div style="color:var(--muted)">${esc(v.tagline)}</div>
-      <dl><dt>作者</dt><dd>${esc(v.author)}</dd><dt>规格</dt><dd>${v.resolution} · ${fmt(v.duration)}</dd><dt>风格</dt><dd>${esc(v.style)}</dd>
-      <dt>结构</dt><dd>${esc(v.structure)}</dd><dt>备注</dt><dd>${esc(v.note)}</dd></dl>
-      <div class="btns"><button data-act="filter-video" data-vid="${v.id}">查看 ${es.length} 条笔记 →</button>
-      <a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">打开原视频 ↗</a></div></div></section>`;
+  for (const ty of types) {
+    const vs = D.videos.filter(v => (v.category?.type || '未分类') === ty);
+    const skill = vs[0].category?.skill;
+    const own = (D.ownWorks || []).filter(w => w.type === ty);
+    h += `<div class="bar" style="margin-top:10px"><span class="chip on" style="font-size:15px">${esc(ty)}</span>
+      ${skill ? `<span class="count">对应 skill：<b>${esc(skill)}</b></span>` : ''}
+      ${own.length ? `<span class="count">我们的同类作品：${own.map(w => esc(w.title)).join('、')}</span>` : ''}</div>`;
+    for (const v of vs) {
+      const es = ENTRIES.filter(e => e.video === v.id);
+      const cover = es.find(e => e.id.endsWith('-19')) || es[0];
+      const c = v.category || {};
+      h += `<section class="vcard"><div><img src="${cover.shotFiles[0].file}" alt=""></div><div>
+        <h3>${esc(v.title)}</h3><div style="color:var(--muted)">${esc(v.tagline)}</div>
+        <dl>${dims.map(x => c[x.key] ? `<dt>${esc(x.name)}</dt><dd>${esc(c[x.key])}</dd>` : '').join('')}
+        <dt>作者</dt><dd>${esc(v.author)}</dd><dt>规格</dt><dd>${v.resolution} · ${fmt(v.duration)}</dd>
+        <dt>结构</dt><dd>${esc(v.structure)}</dd></dl>
+        <div class="btns"><button data-act="filter-video" data-vid="${v.id}">查看 ${es.length} 条笔记 →</button>
+        <a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">打开原视频 ↗</a></div></div></section>`;
+    }
   }
   $('#main').innerHTML = h + '</div>';
 }
